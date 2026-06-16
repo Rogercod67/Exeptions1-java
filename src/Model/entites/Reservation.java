@@ -1,0 +1,60 @@
+package Model.entites;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.concurrent.TimeUnit;
+
+public class Reservation {
+	private Integer rooNumber;
+	private Date chekin;
+	private Date checkout;
+	
+	private static SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+
+	public Reservation(Integer rooNumber, Date chekin, Date checkout) {
+		this.rooNumber = rooNumber;
+		this.chekin = chekin;
+		this.checkout = checkout;
+	}
+
+	public Integer getRooNumber() {
+		return rooNumber;
+	}
+
+	public void setRooNumber(Integer rooNumber) {
+		this.rooNumber = rooNumber;
+	}
+
+	public Date getChekin() {
+		return chekin;
+	}
+
+	public Date getCheckout() {
+		return checkout;
+	}
+	
+	public long duration() {
+		long diff = checkout.getTime() - chekin.getTime();
+		return TimeUnit.DAYS.convert(diff, TimeUnit.MILLISECONDS);
+	}
+	public void updateDte(Date chekin, Date checkout) {
+		this.chekin = chekin;
+		this.checkout = checkout;
+	}
+	
+	@Override
+	public String toString() {
+		return "Room "
+				+ rooNumber
+				+ ", check-in: "
+				+ sdf.format(chekin)
+				+ ", check-out: "
+				+ sdf.format(checkout)
+				+ ", "
+				+ duration()
+				+ " nights";
+	}
+	
+	
+	
+}
