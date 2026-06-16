@@ -37,17 +37,12 @@ public class Program {
 			System.out.print("Check-out date dd/MM/yyyy: ");
 			checkout = sdf.parse(sc.next());
 			
-			Date now = new Date();
-			if (!checkout.after(chekin)) {
-				System.out.println("Error in reservation: Checkout date must be after checkin date");
-				
-			}
-			else if(checkout.before(now) || checkout.before(now)) {
-				System.out.println("Error in reservation: Reservation dates for update must be future dates");
-			}
-			
-			else {
+			String error =
 				reservation.updateDte(chekin, checkout);
+			if (error != null) {
+				System.out.println("Error in reservation: " + error);
+			}
+			else {
 				System.out.println("Reservation: " + reservation);
 			}
 			

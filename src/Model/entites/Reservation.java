@@ -37,9 +37,19 @@ public class Reservation {
 		long diff = checkout.getTime() - chekin.getTime();
 		return TimeUnit.DAYS.convert(diff, TimeUnit.MILLISECONDS);
 	}
-	public void updateDte(Date chekin, Date checkout) {
+	public String updateDte(Date chekin, Date checkout) {
+		Date now = new Date();
+		if (!checkout.after(chekin)) {
+			return "Error in reservation: Checkout date must be after checkin date";
+			
+		}
+		if(checkout.before(now) || checkout.before(now)) {
+			return "Error in reservation: Reservation dates for update must be future dates";
+		}
+				
 		this.chekin = chekin;
 		this.checkout = checkout;
+		return null;
 	}
 	
 	@Override
